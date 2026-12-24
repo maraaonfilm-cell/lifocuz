@@ -1,9 +1,44 @@
 {
-  "hero": {"src":"dhasstudio_photography_5210634a838540dfa294af88799a86d9.jpg","x":50,"y":38,"zoom":1},
-  "gallery1": {"src":"dhasstudio_photography_07745846ed0444d6899aefc4df202c5a.jpg","x":50,"y":38,"zoom":1},
-  "gallery2": {"src":"dhasstudio_photography_21efff7ff5584398b07129e41621b802.jpg","x":50,"y":35,"zoom":1},
-  "gallery3": {"src":"dhasstudio_photography_93f5876e00db4689966ff56fa7b31952.jpg","x":50,"y":38,"zoom":1},
-  "gallery4": {"src":"dhasstudio_photography_4522bff467ad4735adbd10f3a6523ceb.jpg","x":50,"y":35,"zoom":1},
-  "gallery5": {"src":"dhasstudio_photography_092232b46b71462d893fb81626ad2c6a.jpg","x":50,"y":35,"zoom":1},
-  "gallery6": {"src":"dhasstudio_photography_9e4a658216b14b9c85f07087f26983b0.jpg","x":50,"y":35,"zoom":1}
+  "hero": {
+    "src": "dhasstudio_photography_d11ecd763f7a493993beb9bb04b19ce3.jpg",
+    "x": 52.740277865881524,
+    "y": 64.71771721213986,
+    "zoom": 1
+  },
+  "gallery1": {
+    "src": "dhasstudio_photography_07745846ed0444d6899aefc4df202c5a.jpg",
+    "x": 53.92984459085207,
+    "y": 88.46154315655048,
+    "zoom": 1.14
+  },
+  "gallery2": {
+    "src": "dhasstudio_photography_a57cd825d5cd4e3384c6bc58c270285e.jpg",
+    "x": 52.807022672390374,
+    "y": 12.230764535757213,
+    "zoom": 1
+  },
+  "gallery3": {
+    "src": "dhasstudio_photography_93f5876e00db4689966ff56fa7b31952.jpg",
+    "x": 48.736829357201074,
+    "y": 84.15385202261118,
+    "zoom": 1.14
+  },
+  "gallery4": {
+    "src": "dhasstudio_photography_4522bff467ad4735adbd10f3a6523ceb.jpg",
+    "x": 51.96491426448507,
+    "y": 65.56409982534555,
+    "zoom": 1
+  },
+  "gallery5": {
+    "src": "dhasstudio_photography_092232b46b71462d893fb81626ad2c6a.jpg",
+    "x": 57.71930833360304,
+    "y": 48.743579571063705,
+    "zoom": 1
+  },
+  "gallery6": {
+    "src": "dhasstudio_photography_9e4a658216b14b9c85f07087f26983b0.jpg",
+    "x": 17.65124896091309,
+    "y": 2.844474813234285,
+    "zoom": 1.14
+  }
 }
