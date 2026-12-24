@@ -26,6 +26,40 @@ header{min-height:78px;padding:12px 7%;display:flex;align-items:center;justify-c
 .notice{padding:22px;background:#e9e3d7;border-left:3px solid var(--gold);font-size:12px;line-height:1.8;color:#625e55;margin-top:20px}
 footer{background:#171613;color:#eee9de;padding:32px 7%;display:flex;justify-content:space-between;align-items:center;gap:24px}footer p{font-size:10px;line-height:1.8;color:#aaa59a}footer nav{max-width:600px}footer nav a:last-child{border:0;padding:0}
 @media(max-width:850px){.packages{grid-template-columns:1fr}.package .fit{min-height:0}}@media(max-width:700px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:13px}.wrap{padding:55px 6% 70px}.rates,.notes{grid-template-columns:1fr}footer{display:block}footer nav{margin-top:20px}}
+
+/* Responsive refinement for package comparison and enquiry cards */
+@media (min-width:701px) and (max-width:850px){
+  header{align-items:center;flex-direction:row;flex-wrap:wrap}
+  header nav{flex:1;justify-content:flex-end;gap:10px 14px}
+  .packages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .package:last-child{grid-column:1 / -1}
+  .package{padding:22px 19px}
+}
+@media (max-width:700px){
+  header{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 5%}
+  header nav{width:100%;display:flex;flex-wrap:wrap;gap:8px 13px;font-size:9px;line-height:1.5}
+  header nav a{min-height:30px;display:inline-flex;align-items:center}
+  .wrap{padding:38px 5% 58px}
+  .hero h1{font-size:clamp(38px,10vw,52px);letter-spacing:-1.2px}
+  .lead{font-size:14px;line-height:1.75}
+  .actions{display:grid;grid-template-columns:1fr}
+  .actions .btn{width:100%;min-height:46px}
+  .packages{grid-template-columns:1fr;gap:12px}
+  .package{padding:22px 19px}
+  .package h3{font-size:27px}
+  .price{font-size:30px}
+  .package ul{margin:14px 0 20px}
+  .compare-wrap{margin-right:-2px}
+  .compare{min-width:610px}
+  .rates{grid-template-columns:1fr}
+  .rate{align-items:flex-start;padding:14px;gap:12px}
+  .rate span{line-height:1.5}
+  .rate strong{font-size:12px}
+  .notes{grid-template-columns:1fr}
+  .notice{padding:17px;font-size:11px}
+  footer{padding:26px 5%;display:block}
+  footer nav{display:flex;flex-wrap:wrap;gap:10px 14px}
+}
 </style>
 <link rel="stylesheet" href="../responsive.css"></head>
 <body>
