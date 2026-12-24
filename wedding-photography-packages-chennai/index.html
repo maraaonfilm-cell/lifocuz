@@ -60,6 +60,21 @@ footer{background:#171613;color:#eee9de;padding:32px 7%;display:flex;justify-con
   footer{padding:26px 5%;display:block}
   footer nav{display:flex;flex-wrap:wrap;gap:10px 14px}
 }
+
+/* Mobile package comparison: convert the wide table into readable inclusion cards */
+@media (max-width:700px){
+  .compare-wrap{overflow:visible;margin:0}
+  .compare{width:100%;min-width:0;border:0;background:transparent;display:block}
+  .compare thead{display:none}
+  .compare tbody{display:grid;grid-template-columns:1fr;gap:10px}
+  .compare tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fbf9f3;border:1px solid var(--line)}
+  .compare tbody td{min-width:0;padding:11px 8px;text-align:center!important;border:0;border-top:1px solid var(--line);font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+  .compare tbody td:first-child{grid-column:1/-1;text-align:left!important;background:#eee9df;border-top:0;padding:12px 13px;font-size:12px;font-weight:600}
+  .compare tbody td:not(:first-child)::before{display:block;margin-bottom:5px;color:#987b50;font-size:8px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+  .compare tbody td:nth-child(2)::before{content:"Essential"}
+  .compare tbody td:nth-child(3)::before{content:"Signature"}
+  .compare tbody td:nth-child(4)::before{content:"Complete"}
+}
 </style>
 <link rel="stylesheet" href="../responsive.css"></head>
 <body>
