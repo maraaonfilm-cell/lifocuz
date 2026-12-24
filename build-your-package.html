@@ -134,7 +134,7 @@ function suggestions(){
 document.getElementById('fit').addEventListener('click',suggestions);
 document.getElementById('fit-side').addEventListener('click',()=>{document.getElementById('budget').value=document.getElementById('budget-side').value;suggestions();document.getElementById('results').scrollIntoView({behavior:'smooth'})});
 document.getElementById('results').addEventListener('click',e=>{const b=e.target.closest('[data-apply-budget]');if(!b)return;const x=window._budgetOptions[Number(b.dataset.applyBudget)];if(x){Object.assign(state,clone(x.s));render();document.getElementById('results').insertAdjacentHTML('afterbegin','<p class="fine">Package applied. You can edit any service above.</p>')}});
-const LEAD_ENDPOINT = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPVYV4jAp6tQ6oL7d98nd0UbAfIAzjmWW3FMFMuvT-c8aYkmMuiJjYYwceWnfHaeHEvw/exec';
 document.getElementById('send').addEventListener('click',async()=>{
  const button=document.getElementById('send'),status=document.getElementById('form-status');
  const name=document.getElementById('customer-name').value.trim();
