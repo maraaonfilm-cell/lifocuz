@@ -75,6 +75,24 @@ footer{background:#171613;color:#eee9de;padding:32px 7%;display:flex;justify-con
   .compare tbody td:nth-child(3)::before{content:"Signature"}
   .compare tbody td:nth-child(4)::before{content:"Complete"}
 }
+
+/* Clear mobile package comparison: compare complete packages, not repeated service rows */
+@media (max-width:700px){
+  .compare-wrap{overflow:visible;margin:0}
+  .compare{display:none}
+  .mobile-package-compare{display:grid;grid-template-columns:1fr;gap:14px}
+  .mobile-package-card{background:#fbf9f3;border:1px solid var(--line);padding:18px}
+  .mobile-package-card.featured{background:#f0eadf;border-color:var(--gold)}
+  .mobile-package-card h3{font:26px var(--serif);font-weight:400;margin:0 0 5px}
+  .mobile-package-card .mobile-price{font:29px var(--serif);margin:0 0 14px}
+  .mobile-package-card .mobile-includes{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#987b50;margin:0 0 8px}
+  .mobile-package-card ul{padding-left:19px;margin:0}
+  .mobile-package-card li{font-size:12px;line-height:1.65;color:#514d45;margin:7px 0}
+  .mobile-package-card .mobile-difference{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:11px;line-height:1.6;color:#625e55}
+}
+@media (min-width:701px){
+  .mobile-package-compare{display:none}
+}
 </style>
 <link rel="stylesheet" href="../responsive.css"></head>
 <body>
@@ -133,6 +151,43 @@ footer{background:#171613;color:#eee9de;padding:32px 7%;display:flex;justify-con
 <tr><td>Pre-wedding photography session</td><td class="no">—</td><td class="no">—</td><td class="yes">Included</td></tr>
 <tr><td>Pre-wedding cinematic shoot</td><td class="no">—</td><td class="no">—</td><td class="yes">Included</td></tr>
 </tbody></table></div>
+
+<div class="mobile-package-compare" aria-label="Package inclusions by package">
+  <article class="mobile-package-card">
+    <h3>Essential</h3><div class="mobile-price">₹86,000</div>
+    <p class="mobile-includes">What's included</p>
+    <ul>
+      <li>Traditional photography — Wedding and Reception</li>
+      <li>Traditional videography — Wedding and Reception</li>
+      <li>Candid photography — Wedding and Reception</li>
+      <li>2 luxury albums — one per event</li>
+    </ul>
+    <p class="mobile-difference">A considered starting point for the key photo and video coverage.</p>
+  </article>
+  <article class="mobile-package-card featured">
+    <h3>Signature</h3><div class="mobile-price">₹1,26,000</div>
+    <p class="mobile-includes">Everything in Essential, plus</p>
+    <ul>
+      <li>Cinematic videography — Wedding</li>
+      <li>Cinematic videography — Reception</li>
+      <li>Highlights and teaser edits</li>
+    </ul>
+    <p class="mobile-difference">Adds cinematic films for both events.</p>
+  </article>
+  <article class="mobile-package-card">
+    <h3>Complete</h3><div class="mobile-price">₹1,98,000</div>
+    <p class="mobile-includes">Everything in Signature, plus</p>
+    <ul>
+      <li>Drone coverage — Reception</li>
+      <li>LED wall — Wedding and Reception</li>
+      <li>Live streaming — Wedding</li>
+      <li>Pre-wedding photography session</li>
+      <li>Pre-wedding cinematic shoot</li>
+    </ul>
+    <p class="mobile-difference">Adds event experiences and both pre-wedding sessions.</p>
+  </article>
+</div>
+
 </section>
 
 <section class="section">
