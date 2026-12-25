@@ -9,7 +9,7 @@ function planBudget({rates,enabled,pre,budget,first='balanced',second='none'}){
  for(const g of groups)base[g]={traditional:1,traditionalVideo:1};
  const order={candid:['candid'],cinematic:['cinematic'],album:['album'],extras:['drone','live','led'],traditional:['traditional','traditionalVideo'],balanced:['candid','cinematic'],none:[]};
  const keys=['candid','cinematic','album','drone','live','led',...(first==='traditional'||second==='traditional'?['traditional','traditionalVideo']:[])];
- const items=groups.flatMap(g=>keys.map(k=>({g,k,cost:rates[k],p1:Number((order[first]||[]).includes(k)),p2:Number((order[second]||[]).includes(k))})));
+ const items=groups.flatMap(g=>keys.filter(k=>!(g==='wedding'&&k==='drone'||g==='reception'&&k==='live')).map(k=>({g,k,cost:rates[k],p1:Number((order[first]||[]).includes(k)),p2:Number((order[second]||[]).includes(k))})));
  const size=1<<items.length;
  let priorityBest=null,coverageBest=null;
  const better=(a,b,fields)=>!b||fields.some((f,i)=>a[f]>b[f]&&fields.slice(0,i).every(k=>a[k]===b[k]));

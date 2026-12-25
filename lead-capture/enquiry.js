@@ -18,8 +18,8 @@ function setupLeadForm({formId,statusId,whatsappId,source,getSelection=()=>({sel
   try{
    const response=await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:controller.signal});
    if(response.type!=='opaque'&&!response.ok)throw new Error('Submission failed');
-   if(response.type==='opaque'){status.textContent='Your enquiry request was sent. We cannot confirm receipt automatically; if you need immediate confirmation, please use WhatsApp.';button.textContent='Request sent';}
-   else {const result=await response.json();if(!result.ok)throw new Error('Submission not accepted');status.textContent='Thank you. Lifocuz has received your enquiry.';button.textContent='Enquiry received';}
+   if(response.type==='opaque'){status.textContent='Your enquiry request was sent. We cannot confirm receipt automatically; if you need immediate confirmation, please use WhatsApp.';button.textContent='Request sent';if(typeof window!=='undefined'&&window.lifocuzTrack)window.lifocuzTrack('enquiry_request_sent',{source,value:d.total||0});}
+   else {const result=await response.json();if(!result.ok)throw new Error('Submission not accepted');status.textContent='Thank you. Lifocuz has received your enquiry.';button.textContent='Enquiry received';if(typeof window!=='undefined'&&window.lifocuzTrack)window.lifocuzTrack('enquiry_confirmed',{source,value:d.total||0});}
   }catch(err){status.textContent='We could not confirm your enquiry. You can try again or send it via WhatsApp.';button.disabled=false;button.textContent='Try again';}
   finally{clearTimeout(timeout);sending=false;}
  });

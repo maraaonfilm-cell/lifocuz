@@ -31,3 +31,34 @@ function mockLead({values,fetchResult,fail=false}){
 test('invalid form is not sent',async()=>{const x=mockLead({values:{name:'',phone:'12'},fetchResult:{type:'opaque'}});await x.form.submit({preventDefault(){}});assert.equal(x.posted,undefined);assert.match(x.status.textContent,/valid 10-digit/);});
 test('valid inquiry normalizes +91 and opaque response never claims receipt',async()=>{const x=mockLead({values:{name:' Test ',phone:'+91 98765 43210'},fetchResult:{type:'opaque'}});await x.form.submit({preventDefault(){}});assert.equal(x.posted.phone,'9876543210');assert.equal(x.posted.name,'Test');assert.equal(x.posted.source,'Website contact page');assert.match(x.status.textContent,/cannot confirm receipt/);assert.equal(x.button.disabled,true)});
 test('network failure offers retry and WhatsApp',async()=>{const x=mockLead({values:{name:'Test',phone:'9876543210'},fail:true});await x.form.submit({preventDefault(){}});assert.equal(x.button.disabled,false);assert.match(x.status.textContent,/WhatsApp/);x.wa.click();assert.match(decodeURIComponent(x.wa.href),/Name: Test/);});
+test('wedding drone and reception live stream are ineligible in manual and budget options',()=>{
+ const x=mockBuilder('complete');
+ assert.equal(x.run("eligible('wedding','drone')"),false);
+ assert.equal(x.run("eligible('reception','live')"),false);
+ assert.equal(x.run("state.wedding.live"),1);
+ assert.equal(x.run("state.reception.drone"),1);
+ assert.equal(x.run("state.wedding.drone=3;state.reception.live=3;calc().total"),198000);
+ const r=planner({rates:x.run('rates'),enabled:{wedding:true,reception:true},pre:{prePhoto:0,preFilm:0},budget:500000,first:'extras',second:'balanced'});
+ for(const p of r.picks){assert.equal(p.s.wedding.drone||0,0);assert.equal(p.s.reception.live||0,0)}
+});
+test('all indexable pages declare live canonicals and JSON-LD parses',()=>{
+ const pages=fs.readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.html')&&p!=='image-studio/index.html');
+ const urls=new Set(),base='https://maraaonfilm-cell.github.io/lifocuz/';
+ for(const page of pages){
+  const text=read(page);
+  assert.equal((text.match(/<h1\b/g)||[]).length,1,page);
+  const canonical=text.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.ok(canonical.startsWith(base),page);
+  assert.ok(!urls.has(canonical),page);
+  urls.add(canonical);
+  for(const s of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(s[1]),page);
+  assert.ok(text.includes('class="skip-link"'),page);
+  if(!text.includes('name="robots" content="noindex'))assert.ok(read('sitemap.xml').includes(canonical),page);
+ }
+});
+test('tracking hooks are opt-in and do not pass enquiry PII',()=>{
+ const script=read('site-analytics.js'),form=read('lead-capture/enquiry.js');
+ assert.match(script,/choice!=='allow'/);
+ assert.match(form,/lifocuzTrack\('enquiry_request_sent',\{source,value:d.total\|\|0\}\)/);
+ assert.match(form,/lifocuzTrack\('enquiry_confirmed',\{source,value:d.total\|\|0\}\)/);
+});

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lifocuz.com/sitemap.xml
+Sitemap: https://maraaonfilm-cell.github.io/lifocuz/sitemap.xml
