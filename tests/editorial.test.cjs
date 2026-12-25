@@ -27,7 +27,8 @@ test('differences mode omits only identical rows and restores all rows',()=>{
  const filter={checked:false,closest:()=>({}),addEventListener:(k,f)=>filter.change=f};
  const document={querySelector:()=>({addEventListener(){}}),getElementById:id=>id==='differences'?filter:id==='nav'?{addEventListener(){}}:null,addEventListener(){},querySelectorAll:()=>rows};
  vm.runInNewContext(read('navigation.js'),{document,matchMedia:()=>({matches:true})});
- assert.equal(rows.length,10);
- filter.checked=true;filter.change();assert.equal(rows.filter(r=>!r.hidden).length,6);
+ assert.equal(rows.length,28);
+ filter.checked=true;filter.change();
+ for(const row of rows)assert.equal(row.hidden,row.cells.slice(2).every(cell=>cell.textContent===row.cells[1].textContent),row.cells[0].textContent);
  filter.checked=false;filter.change();assert.ok(rows.every(r=>!r.hidden));
 });
