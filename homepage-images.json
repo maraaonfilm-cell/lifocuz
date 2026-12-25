@@ -1,9 +1,10 @@
 {
   "hero": {
-    "src": "dhasstudio_photography_d11ecd763f7a493993beb9bb04b19ce3.jpg",
-    "x": 52.740277865881524,
-    "y": 64.71771721213986,
-    "zoom": 1
+    "src": "optimized/celebration.webp",
+    "x": 76,
+    "y": 39,
+    "zoom": 1,
+    "mobileX": 97
   },
   "gallery1": {
     "src": "dhasstudio_photography_07745846ed0444d6899aefc4df202c5a.jpg",
