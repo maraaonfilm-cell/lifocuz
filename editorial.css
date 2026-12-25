@@ -17,12 +17,14 @@ body .site-header{box-sizing:border-box;display:flex;align-items:center;justify-
 .site-header button.menu{display:none;font:400 14px Jost,Arial,sans-serif}
 .site-header .nav .cta:hover{background:#51221f;color:white}
 html{scroll-padding-top:86px}
-.cover{position:relative;isolation:isolate;display:flex;align-items:center;background:#231e15;color:white;min-height:clamp(530px,49vw,850px);padding:5% 7%}
-.cover>img,.cover:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 39%;z-index:-2}
+.cover{position:relative;isolation:isolate;display:flex;align-items:center;background:#20291f;color:white;min-height:clamp(530px,49vw,850px);padding:5% 6%}
+.cover-photo{position:absolute;inset:0 0 0 auto;width:50%;overflow:hidden}
+.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.cover-copy{width:48%}
 .cover{overflow:hidden}
-.cover:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(19,15,9,.66),rgba(23,15,9,.36) 40%,transparent 66%)}
+
 .cover .home-kicker{color:#f9e4c1;font-size:clamp(11px,.92vw,15px);letter-spacing:.18em;font-weight:400;margin:0 0 24px}
-.cover h1{font-size:clamp(56px,7.2vw,130px);line-height:1.06;letter-spacing:-.04em;color:#fffbf3;margin:0}
+.cover h1{font-size:clamp(48px,7vw,130px);line-height:1.06;letter-spacing:-.04em;color:#fffbf3;margin:0}
 .cover h1 em{color:#f8e0b8}
 .cover .cover-info{color:#fff9f0;max-width:min(37vw,450px);font-size:clamp(17px,1.35vw,21px);line-height:1.55;margin:24px 0 0}
 .cover .home-actions{gap:14px 28px}
@@ -80,9 +82,9 @@ html{scroll-padding-top:86px}
  .site-header img.brand-logo{width:146px!important;max-width:47vw!important}
  .site-header button.menu{padding:0 17px}
  .cover{padding:0 6% 36px;align-items:flex-end;min-height:0;display:block}
- .cover>img{object-position:97% 39%;height:clamp(360px,105vw,560px)}
- .cover:before{background:linear-gradient(0deg,#231e15 1%,transparent 55%);height:clamp(360px,105vw,560px)}
- .cover-copy{padding-top:clamp(290px,84vw,465px)}
+ .cover .cover-photo{position:relative;margin-inline:-6.82%;width:113.64%;height:min(110vw,690px)}
+ 
+ .cover-copy{width:100%;padding-top:25px}
  .cover .home-kicker{font-size:10px;letter-spacing:.13em;margin-bottom:13px}
  .cover h1{font-size:clamp(41px,12.4vw,76px)}
  .cover .cover-info{margin:15px 0 0;max-width:38ch;font-size:16px}
@@ -90,7 +92,7 @@ html{scroll-padding-top:86px}
  .cover .home-actions a{width:auto;font-size:15px}
  .cover .home-button{padding:12px 15px}
  .cover a span{margin-left:6px}
- .cover small{top:9px;bottom:auto;left:10px;right:auto}
+ .cover small{bottom:8px;right:9px;font-size:11px}
  .home-wrap .home-promise{display:block;text-align:center;padding:22px 0}
  .home-promise div{display:inline;font-size:21px;line-height:1.25;text-align:center;margin-inline:2px}
  .home-promise div:last-child{display:block}
@@ -106,3 +108,12 @@ html{scroll-padding-top:86px}
 }
 @media(max-width:360px){.cover .home-actions a{font-size:14px}.cover .home-actions a span{display:none}}
 .inside .package li{font-size:15px}.inside .package .tag{font-size:11px}.inside .package h3{font-size:34px}.inside .hero .section .package .fit{min-height:0}.inside .package.featured{border-top:3px solid #692e28}.inside main.wrap:has(>h1):not(:has(#builder)){max-width:1100px}
+
+/* Keep portrait edges outside the display frame, including before image settings load. */
+.home-photo img:is([src*="_077458"],[src*="_93f587"]),.spread img:is([src*="_521063"],[src*="_93f587"]){height:110%;object-position:50% 36%}
+.home-gallery .home-gallery-grid.extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-gallery .home-gallery-grid.extra .home-photo{grid-column:auto;aspect-ratio:1.6}
+.home-gallery-grid.extra img[data-home-image="gallery6"]{object-position:50% 0}
+@media(max-width:767px){
+ .home-gallery .home-gallery-grid.extra{grid-template-columns:1fr}
+}

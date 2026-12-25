@@ -1,10 +1,9 @@
 {
   "hero": {
-    "src": "optimized/celebration.webp",
-    "x": 76,
-    "y": 39,
-    "zoom": 1,
-    "mobileX": 97
+    "src": "dhasstudio_photography_4522bff467ad4735adbd10f3a6523ceb.jpg",
+    "x": 50,
+    "y": 72,
+    "zoom": 1
   },
   "gallery1": {
     "src": "dhasstudio_photography_07745846ed0444d6899aefc4df202c5a.jpg",
@@ -25,22 +24,16 @@
     "y": 84.15385202261118,
     "zoom": 1.14
   },
-  "gallery4": {
-    "src": "dhasstudio_photography_4522bff467ad4735adbd10f3a6523ceb.jpg",
-    "x": 51.96491426448507,
-    "y": 65.56409982534555,
-    "zoom": 1
-  },
   "gallery5": {
     "src": "dhasstudio_photography_092232b46b71462d893fb81626ad2c6a.jpg",
     "x": 57.71930833360304,
-    "y": 48.743579571063705,
+    "y": 44,
     "zoom": 1
   },
   "gallery6": {
     "src": "dhasstudio_photography_9e4a658216b14b9c85f07087f26983b0.jpg",
     "x": 17.65124896091309,
-    "y": 2.844474813234285,
-    "zoom": 1.14
+    "y": 0,
+    "zoom": 1
   }
 }
