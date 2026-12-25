@@ -22,7 +22,7 @@ html{scroll-padding-top:86px}
 .cover{overflow:hidden}
 .cover:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(19,15,9,.66),rgba(23,15,9,.36) 40%,transparent 66%)}
 .cover .home-kicker{color:#f9e4c1;font-size:clamp(11px,.92vw,15px);letter-spacing:.18em;font-weight:400;margin:0 0 24px}
-.cover h1{font-size:clamp(56px,7.2vw,130px);line-height:.95;letter-spacing:-.04em;color:#fffbf3;margin:0}
+.cover h1{font-size:clamp(56px,7.2vw,130px);line-height:1.06;letter-spacing:-.04em;color:#fffbf3;margin:0}
 .cover h1 em{color:#f8e0b8}
 .cover .cover-info{color:#fff9f0;max-width:min(37vw,450px);font-size:clamp(17px,1.35vw,21px);line-height:1.55;margin:24px 0 0}
 .cover .home-actions{gap:14px 28px}
@@ -47,6 +47,7 @@ html{scroll-padding-top:86px}
 .home-gallery-grid .home-photo{aspect-ratio:4/5}
 .home-gallery-grid .home-photo:nth-child(2){aspect-ratio:3/4}
 .home-wrap .home-journey-item h3,.home-wrap .home-commitment h3,.home-wrap .home-service h3{font-size:clamp(28px,2.4vw,38px)}
+.home-faq-list details{border-bottom:1px solid var(--line);padding:12px 0}
 .home-faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font:400 25px/1.18 var(--serif);min-height:48px}
 .home-faq-list summary::-webkit-details-marker{display:none}
 .home-faq-list summary:after{content:"+";font:24px Jost,Arial;color:var(--gold)}
