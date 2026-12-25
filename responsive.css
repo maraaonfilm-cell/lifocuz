@@ -104,3 +104,18 @@ pre,code{overflow-wrap:anywhere;white-space:pre-wrap}
 .measurement-panel button+button{background:#fffdf9;color:#382c1d;margin-left:8px}
 .measurement-panel a{text-decoration:underline;color:inherit}
 @media(max-width:767px){header nav a,.nav a{font-size:12px;min-height:44px} .audit-content{margin-block:24px} .measurement-panel{bottom:78px}}
+
+/* WCAG contrast: preserve the cream/gold visual identity while darkening
+   small text on cream and using the brighter gold only on dark panels. */
+:root{--muted:#565249}
+.eyebrow,.kicker,.frame-note,.package-price,.steps-card b,.step b,.journal-card small,.package:not(.dark) small,.package .tag,.compare th,.preset:not(.active) span{color:#6f512c}
+.hero h1 em{color:#775a32}
+.hero p,.head p,.promise-grid p,.package:not(.dark) p,.step p,.faq-item p,.smallnote,.builder p,.intro,.lead,.section-intro,.hint,.service small,.shared-row small,.fieldgrid label,.fine,.glossary p,.glossary-grid p,.suggestion p,.event-tile small,.package .fit{color:#565249}
+.services .kicker,.contact .kicker,.package.dark small,.preset.active span{color:#e0c796}
+.services .service small{color:#e0c796}
+.services .head p,.services .service p,.contact p,.package.dark p,.summary p,.summary .fine{color:#d5cfc3}
+.package.dark .package-price{color:#e0c796}
+.contact .btn.gold,.btn.gold{color:#191815}
+.contact .smallnote{color:#d5cfc3}
+.no{color:#625e55}
+input::placeholder,textarea::placeholder{color:#655f55;opacity:1}
