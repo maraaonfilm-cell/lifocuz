@@ -128,7 +128,7 @@ html{scroll-padding-top:86px}
 .cover h1{font-size:clamp(52px,6.7vw,124px);line-height:1.04;letter-spacing:-.042em}
 .cover h1 em{font-size:1.08em}
 .cover .cover-info{max-width:36ch;margin-top:clamp(16px,1.7vw,30px);font-size:clamp(17px,1.42vw,22px);line-height:1.5}
-.cover .home-kicker{max-width:38ch;letter-spacing:.16em}
+.cover .home-kicker{max-width:none;letter-spacing:.14em}
 .cover .home-actions{gap:12px clamp(14px,2vw,34px)}
 .cover .home-button{background:var(--paper);color:var(--pine)}
 .cover .home-button:hover{background:#f1d7aa;color:#30251f}
@@ -175,8 +175,8 @@ body .home-link{font-size:16px;font-weight:400;text-underline-offset:6px}
 .home-service h3 a:hover{text-decoration:underline}
 .home-service p,.home-journal-card p,.home-journey-list p{font-size:16px}
 .panorama{margin:auto;width:min(100%,1440px)}
-.panorama .home-photo{aspect-ratio:2.55}
-.panorama .home-photo img{object-position:50% 44%}
+.panorama .home-photo{aspect-ratio:2.25}
+.panorama .home-photo img{object-position:50% 34%}
 .panorama figcaption{text-align:right;margin-right:6%}
 .home-journal-grid .home-journal-card,.inside .journal-grid .journal-card{border:0;border-top:1px solid #bdaa92;border-radius:0;background:transparent;padding:26px 12px 12px 0}
 .home-journal-card h3,.inside .journal-grid .journal-card h3{font:400 clamp(28px,2.35vw,38px)/1.12 var(--serif);letter-spacing:-.02em}
