@@ -362,3 +362,12 @@ footer.lifocuz-footer nav a:hover{text-decoration:underline}
 @media(max-width:767px){.home-gallery-grid .home-photo,.story-photo,.home-position .home-wrap>div{min-width:0}.planner .mobile-total{padding-block:7px calc(7px + env(safe-area-inset-bottom))}.planner .mobile-total strong{font-size:21px}}
 
 .planning-guide a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+
+/* Planning questions and journal references */
+.coverage-questions{max-width:1180px;margin:clamp(32px,5vw,72px) auto;padding:0 0 12px;min-width:0;overflow-wrap:anywhere}
+.coverage-questions h2{margin:0 0 24px;font:400 clamp(28px,3.2vw,46px)/1.14 var(--serif,Georgia,serif)}
+.coverage-questions details{border-top:1px solid currentColor;padding:0}
+.coverage-questions summary{cursor:pointer;padding:18px 4px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;list-style:revert;display:list-item}
+.coverage-questions p{max-width:70ch;margin:0 4px 22px;line-height:1.75;font-size:16px}
+.coverage-questions a,.article-section p a,a.guide-link{color:inherit;text-decoration:underline;text-underline-offset:.17em}
+#pre-wedding-sessions{scroll-margin-top:110px}
