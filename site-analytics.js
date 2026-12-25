@@ -40,7 +40,7 @@
     if(metaEnabled&&window.fbq){if(name==='enquiry_confirmed')window.fbq('track','Lead',data);else window.fbq('trackCustom',name,data)}
   }
   window.lifocuzTrack=track;
-  function privacyURL(){const script=[...document.scripts].find(s=>s.src.endsWith('/site-analytics.js'));return script?new URL('privacy-policy/',script.src).href:'privacy-policy/'}
+  function privacyURL(){const script=[...document.scripts].find(s=>new URL(s.src,location.href).pathname.endsWith('/site-analytics.js'));return script?new URL('privacy-policy/',script.src).href:'privacy-policy/'}
   function show(){
     if(panel)return;
     panel=document.createElement('aside');panel.className='measurement-panel';panel.setAttribute('aria-label','Optional website measurement');
