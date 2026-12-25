@@ -13,7 +13,10 @@ const PROPERTY_KEY = 'LIFOCUZ_ENQUIRY_SHEET_ID';
 
 function doPost(e) {
   try {
-    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const raw = (e && e.postData && e.postData.contents) || '{}';
+    if (raw.length > 20000) return json_({ ok: false, error: 'Enquiry is too long.' });
+    const payload = JSON.parse(raw);
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return json_({ ok: false, error: 'Invalid enquiry.' });
 
     // Quiet bot trap. Real form submissions leave this empty.
     if (payload.website) return json_({ ok: true });
@@ -24,27 +27,33 @@ function doPost(e) {
       return json_({ ok: false, error: 'Please provide a name and valid 10-digit phone number.' });
     }
 
-    const sheet = getSheet_();
     const now = new Date();
+    const total = Number(payload.total || 0);
+    if (!Number.isFinite(total) || total < 0) return json_({ ok: false, error: 'Invalid total.' });
     const selection = Array.isArray(payload.selection)
-      ? payload.selection.map(function (item) {
-          return [clean_(item.name, 160), Number(item.q || 0), Number(item.sum || 0)].join(' × ');
+      ? payload.selection.slice(0, 50).filter(function(item) { return item && typeof item === 'object' && !item.subtotal; }).map(function (item) {
+          return clean_(item.name, 160) + ' × ' + Math.max(0, Number(item.q || 0) || 0) + ' — ₹' + Math.max(0, Number(item.sum || 0) || 0);
         }).join('\n')
       : clean_(payload.selection, 4000);
 
     const row = [
       now,
-      name,
-      phone,
-      clean_(payload.date, 40),
-      clean_(payload.venue, 250),
-      Number(payload.total || 0),
-      selection,
-      clean_(payload.message, 2000),
-      clean_(payload.source || 'Website', 100),
+      sheetText_(name),
+      "'" + phone,
+      sheetText_(clean_(payload.date, 40)),
+      sheetText_(clean_(payload.venue, 250)),
+      total,
+      sheetText_(selection),
+      sheetText_(clean_(payload.message, 2000)),
+      sheetText_(clean_(payload.source || 'Website', 100)),
       'New'
     ];
-    sheet.appendRow(row);
+    // Serialize first-sheet creation and row append; do not hold the lock during email.
+    const lock = LockService.getScriptLock();
+    let sheet;
+    lock.waitLock(10000);
+    try { sheet = getSheet_(); sheet.appendRow(row); SpreadsheetApp.flush(); }
+    finally { lock.releaseLock(); }
 
     const subject = 'New Lifocuz website enquiry — ' + name;
     const body = [
@@ -54,7 +63,7 @@ function doPost(e) {
       'Phone: ' + phone,
       'Wedding date: ' + clean_(payload.date, 40),
       'Venue: ' + clean_(payload.venue, 250),
-      'Estimated total: ₹' + Number(payload.total || 0).toLocaleString('en-IN'),
+      'Estimated total: ₹' + total.toLocaleString('en-IN'),
       '',
       'Selected services:',
       selection || 'Not specified',
@@ -63,8 +72,9 @@ function doPost(e) {
       '',
       'Lead sheet: ' + sheet.getParent().getUrl()
     ].join('\n');
-    MailApp.sendEmail(OWNER_EMAIL, subject, body);
-
+    // A saved lead must not be reported as failed just because email delivery failed.
+    try { MailApp.sendEmail(OWNER_EMAIL, subject, body); }
+    catch (mailError) { console.error('Lead saved; email notification failed.', mailError); }
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -98,6 +108,12 @@ function getSheet_() {
 
 function clean_(value, max) {
   return String(value == null ? '' : value).replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
+}
+
+// User-controlled cells must never be interpreted as spreadsheet formulas.
+function sheetText_(value) {
+  const text = String(value == null ? '' : value);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function json_(data) {

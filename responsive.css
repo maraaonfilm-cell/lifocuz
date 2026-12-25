@@ -55,3 +55,32 @@ pre,code{overflow-wrap:anywhere;white-space:pre-wrap}
   .btn{width:100%}
   .brand-logo{max-width:52vw!important}
 }
+/* Audit: readable controls, keyboard access, and predictable narrow-screen layout. */
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #785a2c;outline-offset:3px}
+:where(.btn,.button):focus-visible{outline-offset:4px}
+:where(.lead,.intro,.hint,.fine,.smallnote){overflow-wrap:anywhere}
+.lead-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.builder-footer{background:#171613;color:#eee9de;font-size:13px;padding:24px 7%;line-height:1.8}
+.builder-footer a{text-decoration:underline}
+@media(max-width:900px){.builder-footer{padding-bottom:90px}}
+@media(max-width:767px){
+  body{overflow-x:visible}
+  header nav:not(.nav){width:100%;display:flex;gap:6px 12px!important}
+  header nav a:not(.cta){min-height:38px;display:inline-flex;align-items:center}
+  header .nav.open{width:100%;max-height:calc(100dvh - 72px);overflow:auto}
+  header .menu{min-height:44px;min-width:64px}
+  .hero .actions{row-gap:12px!important}
+  .compare-wrap,.table-wrap{max-width:100%;overflow-x:auto}
+  .wrap>.hero{padding:0!important}
+  .wrap>.hero>.section{padding:28px 0!important}
+  .hero-frame img{height:clamp(260px,90vw,420px)!important;max-height:none}
+  .fieldgrid input,.fieldgrid textarea,.fieldgrid select,input[type=tel],input[type=date]{font-size:16px!important}
+}
+@media(min-width:621px) and (max-width:1100px){
+  header:has(.menu){height:auto;min-height:82px;padding-top:12px;padding-bottom:12px}
+  header:has(.menu)>.menu{display:block;margin-left:auto;min-height:44px}
+  header:has(.menu)>.nav{display:none}
+  header:has(.menu)>.nav.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:12px 6%;flex-direction:column;align-items:stretch;max-height:70vh;overflow:auto}
+  header:has(.menu)>.nav.open a{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

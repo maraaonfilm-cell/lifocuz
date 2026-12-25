@@ -1,6 +1,6 @@
 # Activate Lifocuz website enquiry capture
 
-The package builder is prepared to send enquiries to this Google Apps Script. Complete the one-time setup below.
+The package builder and Contact page send enquiries to this Google Apps Script. Complete the one-time setup below.
 
 ## 1. Create the Apps Script project
 
@@ -20,13 +20,13 @@ The package builder is prepared to send enquiries to this Google Apps Script. Co
 6. Click **Deploy** and approve the Google permission prompts.
 7. Copy the **Web app URL**. It should start with `https://script.google.com/macros/s/` and end with `/exec`.
 
-Do not share the URL publicly; it is the website's submission endpoint.
+The endpoint is necessarily public because the static website submits to it. Never put private Google credentials or a spreadsheet ID in the website. Monitor incoming leads for spam.
 
 ## 3. Add the URL to the website
 
-1. Open `build-your-package.html` in the GitHub repository.
+1. Open `lead-capture/enquiry.js` in the GitHub repository.
 2. Find this line near the enquiry handler:
-   `const LEAD_ENDPOINT = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';`
+   `const LEAD_ENDPOINT = '...';`
 3. Replace the placeholder text with your copied Web app URL, keeping the single quotes.
 4. Commit the change to the `main` branch.
 
@@ -46,6 +46,10 @@ The script runs under the Google account that deploys it. That account owns the 
 
 ## Important
 
-- The website currently sends the package-builder enquiry to this endpoint. The general Contact page has not yet been converted into a form.
-- A successful browser submission uses a no-cors request, so the page cannot read a detailed response from Google. Confirm the test by checking the sheet and notification email.
+- Both the package builder and Contact page use the same endpoint, with different Source labels.
+- The existing no-cors transport is retained; the website cannot reliably verify Apps Script’s response. The form reports a request sent, not confirmed receipt. Check the Sheet and notification email when testing both forms. WhatsApp is provided as a fallback.
 - Keep access to the Google account secure and only share the resulting Sheet with people who should see customer contact details.
+
+## Updating an already-live deployment
+
+The revised Code.gs includes formula-injection protection, a script lock, payload validation and handling for email failure after saving. Repository changes do **not** automatically change a live Apps Script deployment. Update the existing Apps Script project, then deploy a new version of the existing web app to retain its endpoint and Sheet. Confirm both forms and email delivery using a clearly identified test enquiry.
