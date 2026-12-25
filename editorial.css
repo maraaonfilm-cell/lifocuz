@@ -110,7 +110,7 @@ html{scroll-padding-top:86px}
 .inside .package li{font-size:15px}.inside .package .tag{font-size:11px}.inside .package h3{font-size:34px}.inside .hero .section .package .fit{min-height:0}.inside .package.featured{border-top:3px solid #692e28}.inside main.wrap:has(>h1):not(:has(#builder)){max-width:1100px}
 
 /* Keep portrait edges outside the display frame, including before image settings load. */
-.home-photo img:is([src*="_077458"],[src*="_93f587"]),.spread img:is([src*="_521063"],[src*="_93f587"]){height:110%;object-position:50% 36%}
+.home-photo img:is([src*="couple-under-trees"],[src*="newlyweds-celebrating-under-fireworks"]),.spread img:is([src*="wedding-couple-under-veil"],[src*="newlyweds-celebrating-under-fireworks"]){height:110%;object-position:50% 36%}
 .home-gallery .home-gallery-grid.extra{grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-gallery .home-gallery-grid.extra .home-photo{grid-column:auto;aspect-ratio:1.6}
 .home-gallery-grid.extra img[data-home-image="gallery6"]{object-position:50% 0}
@@ -360,3 +360,5 @@ footer.lifocuz-footer nav a:hover{text-decoration:underline}
 @media(max-width:700px){.budget-example{grid-template-columns:1fr}.budget-example div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px}.budget-example strong{font-size:26px;margin:0}}
 @media(min-width:901px) and (max-width:1100px){.inside .packages{grid-template-columns:repeat(3,minmax(0,1fr))}.inside .packages .package:last-child{grid-column:auto}.planner .event-tiles{grid-template-columns:1fr}.planner .event-tile{display:flex;justify-content:space-between;align-items:center}.planner .preset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.home-gallery-grid .home-photo,.story-photo,.home-position .home-wrap>div{min-width:0}.planner .mobile-total{padding-block:7px calc(7px + env(safe-area-inset-bottom))}.planner .mobile-total strong{font-size:21px}}
+
+.planning-guide a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}

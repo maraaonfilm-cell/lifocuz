@@ -5,8 +5,8 @@ test('the text-free cover and its five reference images occur once each',()=>{
  const slots=[...home.matchAll(/data-home-image="([^"]+)"[^>]*src="([^"]+)"/g)];
  assert.equal(slots.length,6);
  assert.equal(new Set(slots.map(m=>m[2])).size,6);
- assert.match(slots[0][2],/_4522bf/);
- for(const [,slot,src] of slots)assert.equal(src,'optimized/'+config[slot].src.replace('.jpg','.webp'));
+ assert.match(slots[0][2],/red-saree-couple-temple-tank\.webp$/);
+ for(const [,slot,src] of slots)assert.equal(src,config[slot].src);
  assert.match(home,/<div class="cover-photo"><img [^>]+><\/div>/);
 });
 test('in-page shortcuts have targets across public pages',()=>{
