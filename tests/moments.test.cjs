@@ -5,13 +5,27 @@ const parts=read('moments.js').trim().split(/\n\n(?=\(\(\) =>)/);
 function run(n,els,other={}){
  vm.runInNewContext(parts[n],{document:{querySelector:k=>els[k],...other},matchMedia:()=>({matches:true}),window:{addEventListener(){}}});
 }
-test('family focus points are exclusive and can be reset',()=>{
- const buttons=['A','B','C'].map(line=>({style:{getPropertyValue(){}},dataset:{line},getAttribute(){return this.value},setAttribute(k,v){this.value=v},value:'false'}));
- const caption={textContent:'Tap'};
- run(0,{'.family-scene':{style:{},querySelectorAll:()=>buttons},'.family-caption':caption});
- buttons[1].onclick();assert.equal(caption.textContent,'B');
- buttons[2].onclick();assert.equal(buttons[1].value,'false');
- buttons[2].onclick();assert.equal(caption.textContent,'Tap');
+test('family detail views centre each subject without exposing the edges',()=>{
+ const points=[...html.matchAll(/--x:(\d+)%;--y:(\d+)%.*?data-zoom="([.0-9]+)" data-line="([^"]+)"/g)].map(([,x,y,zoom,line])=>({style:{getPropertyValue:k=>k==='--x'?x:y},dataset:{zoom,line}}));
+ assert.equal(points.length,3);
+ const controls=Array.from({length:4},()=>({focus(){},setAttribute(k,v){this.value=v}}));
+ const caption={textContent:'Tap'},image={style:{}},choices={querySelectorAll:()=>controls};
+ run(0,{'.family-scene':{querySelector:()=>image,querySelectorAll:()=>points},'.family-caption':caption,'.family-choices':choices});
+ points[0].onclick();
+ for(let i=0;i<3;i++){
+   if(i)controls[i+1].onclick();
+   assert.equal(controls.filter(c=>c.value==='true').length,1);
+   assert.equal(caption.textContent,points[i].dataset.line);
+   assert.ok(points.every(p=>p.hidden));
+   const [x,y,z]=image.style.transform.match(/-?[0-9.]+/g).map(Number);
+   assert.ok(z>1.7);
+   for(const [offset,axis] of [[x,'--x'],[y,'--y']]){
+     assert.ok(offset<=0&&offset+100*z>=99.99);
+     assert.ok(Math.abs(offset+z*points[i].style.getPropertyValue(axis)-50)<16);
+   }
+ }
+ controls[0].onclick();assert.equal(image.style.transform,'none');
+ assert.ok(points.every(p=>!p.hidden));assert.equal(caption.textContent,'Tap');
 });
 test('one tap reveals and resets the print independently of the trial link',()=>{
  const action={},caption={textContent:'Portrait'};

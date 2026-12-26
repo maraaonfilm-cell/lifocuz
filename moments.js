@@ -1,19 +1,38 @@
 (() => {
   const scene=document.querySelector('.family-scene');
+  const image=scene.querySelector('img');
   const caption=document.querySelector('.family-caption');
-  const points=scene.querySelectorAll('button');
+  const points=[...scene.querySelectorAll('button')];
+  const choices=document.querySelector('.family-choices');
+  const controls=[...choices.querySelectorAll('button')];
   const initial=caption.textContent;
-  caption.hidden=false;
-  for(const point of points){
-    point.hidden=false;
-    point.onclick=()=>{
-      const open=point.getAttribute('aria-pressed')==='false';
-      for(const item of points)item.setAttribute('aria-pressed',String(item===point&&open));
-      scene.style.transformOrigin=point.style.getPropertyValue('--x')+' '+point.style.getPropertyValue('--y');
-      scene.style.transform=open?'scale(1.16)':'none';
-      caption.textContent=open?point.dataset.line:initial;
-    };
+  let selected=0;
+  function select(index){
+    selected=index;
+    const point=points[index-1];
+    // Centre the chosen detail, clamping at the edges of the visible group portrait.
+    if(point){
+      const zoom=Number(point.dataset.zoom);
+      const offset=axis=>{
+        const position=parseFloat(point.style.getPropertyValue(axis))/100;
+        return Math.min(0,Math.max(1-zoom,.5-position*zoom))*100;
+      };
+      image.style.transform='translate('+offset('--x')+'%, '+offset('--y')+'%) scale('+zoom+')';
+    }else image.style.transform='none';
+    controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(i===index)));
+    points.forEach(marker=>marker.hidden=Boolean(point));
+    caption.textContent=point?point.dataset.line:initial;
   }
+  caption.hidden=choices.hidden=false;
+  controls.forEach((control,i)=>control.onclick=()=>select(selected===i?0:i));
+  points.forEach((point,i)=>point.onclick=()=>{
+    controls[i+1].focus({preventScroll:true});
+    select(i+1);
+  });
+  choices.onkeydown=e=>{
+    if(e.key==='Escape'){select(0);controls[0].focus({preventScroll:true})}
+  };
+  select(0);
 })();
 
 (() => {
