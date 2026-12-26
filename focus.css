@@ -1,0 +1,38 @@
+.cover-photo[data-camera] img{display:block;scale:1;transition:filter .28s ease-out}
+.cover-photo[data-camera=turning] img,.cover-photo[data-camera=auto] img{filter:blur(var(--softness))}
+.cover-photo[data-camera=turning] img{transition:none}
+.lf-camera{position:absolute;inset:0;pointer-events:none;color:#fffaf0}
+.focus-strip{position:absolute;bottom:clamp(18px,4%,44px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:8px 12px 8px 8px;background:#132018ee;border:1px solid #fffae557;border-radius:60px;box-shadow:0 5px 20px #10170942;pointer-events:auto}
+.focus-strip button{appearance:none;display:grid;place-items:center;background:transparent;color:inherit;padding:0;margin:0;border:0;cursor:pointer;min-height:44px;min-width:44px}
+.focus-strip button:focus-visible{outline:3px solid #ffda90;outline-offset:3px}
+.focus-strip .focus-dial{touch-action:none;user-select:none;cursor:grab;position:relative;border-radius:50%;width:60px;height:60px;background:repeating-conic-gradient(#e1d3b5 0deg 1.6deg,transparent 1.6deg 9deg);transform:rotate(var(--turn));transition:transform .28s ease-out}
+[data-camera=turning] .focus-dial{transition:none;cursor:grabbing}
+.focus-dial:before{content:"";position:absolute;inset:6px;border:1px solid #c4b18f;background:radial-gradient(circle,#142c27 24%,#050d0b 26% 36%,#53635a 39%,#15231e 44%);border-radius:50%}
+.focus-dial span{position:absolute;top:1px;width:4px;height:12px;background:#ffda90;border-radius:3px}
+.focus-strip .focus-prompt{width:152px;align-content:center;gap:3px;line-height:1.15}
+.focus-prompt strong{font:400 18px/1.15 Jost,sans-serif}
+.focus-prompt span{font:400 13px/1.2 Jost,sans-serif;color:#ebd9b7}
+.focus-strip .focus-shutter{width:49px;height:49px;border-radius:50%;border:2px solid #fff8e4;background:#fff8e4;box-shadow:inset 0 0 0 4px #17241c;transition:box-shadow .22s}
+[data-camera=locked] .focus-shutter,.focus-shutter:hover{box-shadow:inset 0 0 0 4px #17241c,0 0 17px #ffdc90;background:#ffdc90}
+.focus-shutter:active{transform:scale(.93)}
+.focus-mark{position:absolute;transform:translate(-50%,-50%) scale(1.3);aspect-ratio:1;border:2px solid #fff9e4;opacity:0;clip-path:polygon(0 0,30% 0,30% 30%,70% 30%,70% 0,100% 0,100% 30%,70% 30%,70% 70%,100% 70%,100% 100%,70% 100%,70% 70%,30% 70%,30% 100%,0 100%,0 70%,30% 70%,30% 30%,0 30%);transition:transform .22s}
+:is([data-camera=turning],[data-camera=auto],[data-camera=locked]) .focus-mark{opacity:1}
+[data-camera=locked] .focus-mark{transform:translate(-50%,-50%);border-color:#acffba}
+[data-camera=captured] .focus-strip{padding:4px 16px}
+[data-camera=captured] .focus-dial,[data-camera=captured] .focus-shutter{display:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-camera=snap] .lf-camera:before,[data-camera=snap] .lf-camera:after{content:"";position:absolute;inset:0;background:#142018;animation:curtain .38s both}
+ [data-camera=snap] .lf-camera:after{background:#fff6da;animation:expose .4s both}
+ @keyframes curtain{0%,100%{clip-path:inset(0 0 100%)}35%{clip-path:inset(0)}75%{clip-path:inset(100% 0 0)}}
+ @keyframes expose{0%,40%,100%{opacity:0}60%{opacity:.32}}
+}
+@media(max-width:767px){
+ .focus-strip{left:45%;bottom:14px;gap:5px;padding:6px 10px 6px 6px}
+ .focus-strip .focus-prompt{width:140px}
+ .focus-strip .focus-dial{width:50px;height:50px}
+ .focus-strip .focus-shutter{width:44px;height:44px}
+ .focus-prompt strong{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cover-photo[data-camera] img,.lf-camera *{transition:none!important;filter:none!important}
+}
