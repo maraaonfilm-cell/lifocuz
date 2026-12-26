@@ -49,3 +49,20 @@
  #questions label{display:flex;flex-direction:column;justify-content:space-between}
  #questions .trial-consent{flex-direction:row;justify-content:flex-start}
 }
+
+/* Introductory pricing and wedding credit */
+.trial-invite .trial-deal{border-left:1px solid #ffffff45;padding-left:clamp(24px,4vw,64px)}
+#trial .trial-price,.trial-invite .trial-price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.trial-price s{font-size:21px;opacity:.8}
+.trial-price strong{font:400 46px/1.15 var(--serif)}
+.trial-price span{font-size:14px;border:1px solid currentColor;padding:3px 10px;border-radius:30px}
+.trial-invite .trial-price span{color:var(--brass)}
+#trial .trial-credit{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.trial-credit dl{margin:0;background:var(--pine);color:var(--paper);padding:clamp(16px,3vw,44px)}
+.trial-credit dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff45;padding:14px 0;font:400 17px/1.5 Jost,sans-serif}
+.trial-credit dl div:last-child{border:0;color:var(--brass);font-weight:700}
+.trial-credit dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+ .trial-invite .trial-deal{border-left:none;border-top:1px solid #ffffff45;padding:24px 0 0}
+ #trial .trial-credit{grid-template-columns:1fr;gap:14px}
+}

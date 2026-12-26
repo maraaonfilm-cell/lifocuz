@@ -7,7 +7,7 @@
   const metaEnabled = /^\d{10,25}$/.test(META_ID);
   if (!gaEnabled && !metaEnabled) return;
   const key = 'lifocuz_measurement_consent_v1';
-  const allowed = new Set(['package_selected','budget_explored','budget_package_applied','enquiry_request_sent','enquiry_confirmed','whatsapp_click','phone_click','email_click','builder_open']);
+  const allowed = new Set(['package_selected','budget_explored','budget_package_applied','enquiry_request_sent','enquiry_confirmed','whatsapp_click','social_click','trial_cta_click','phone_click','email_click','builder_open']);
   const getConsent = () => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   let choice=getConsent(), loaded=false, panel;
   const sitePath=location.pathname;
@@ -33,7 +33,10 @@
     if(choice!=='allow'||!loaded||!allowed.has(name))return;
     // Only non-identifying event categories; never send form data, free text or phone numbers.
     const data={};
-    if(typeof params.source==='string'&&['Website contact page','Website package builder'].includes(params.source))data.source=params.source;
+    if(['Instagram','YouTube','WhatsApp'].includes(params.platform))data.platform=params.platform;
+    if(['header','footer','floating','content','form'].includes(params.placement))data.placement=params.placement;
+    if(params.placement)data.page_path=sitePath;
+    if(typeof params.source==='string'&&['Website contact page','Website package builder','Wedding Photography Trial'].includes(params.source))data.source=params.source;
     if(typeof params.preset==='string'&&['essential','signature','complete'].includes(params.preset))data.preset=params.preset;
     if(typeof params.value==='number'&&Number.isFinite(params.value)&&params.value>=0&&params.value<=10000000){data.value=params.value;data.currency='INR';}
     if(gaEnabled&&window.gtag)window.gtag('event',name==='enquiry_confirmed'?'generate_lead':name,data);
@@ -52,7 +55,11 @@
   function ready(){
     const footer=document.querySelector('footer,.builder-footer');
     if(footer){const button=document.createElement('button');button.type='button';button.className='privacy-settings';button.textContent='Privacy settings';button.addEventListener('click',show);footer.append(button);}
-    document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a){const href=a.getAttribute('href')||'';if(href.includes('wa.me/'))track('whatsapp_click');else if(href.startsWith('tel:'))track('phone_click');else if(href.startsWith('mailto:'))track('email_click');else if(href.includes('build-your-package.html'))track('builder_open');}
+    document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a){const href=a.getAttribute('href')||'';const placement=a.classList.contains('lf-chat')?'floating':a.closest('header')?'header':a.closest('footer')?'footer':a.closest('form')?'form':'content';
+      if(href.includes('wa.me/'))track('whatsapp_click',{placement,platform:'WhatsApp'});
+      else if(a.dataset.platform || href.includes('youtube.com/'))track('social_click',{placement,platform:a.dataset.platform||'YouTube'});
+      else if(href.includes('wedding-photography-trial-chennai/') || href==='#request')track('trial_cta_click',{placement});
+      else if(href.startsWith('tel:'))track('phone_click');else if(href.startsWith('mailto:'))track('email_click');else if(href.includes('build-your-package.html'))track('builder_open');}
       const p=e.target.closest('[data-preset]');if(p)track('package_selected',{preset:p.dataset.preset});
       const b=e.target.closest('#fit,#fit-side');if(b)track('budget_explored');
       if(e.target.closest('[data-apply-budget]'))track('budget_package_applied');

@@ -371,3 +371,33 @@ footer.lifocuz-footer nav a:hover{text-decoration:underline}
 .coverage-questions p{max-width:70ch;margin:0 4px 22px;line-height:1.75;font-size:16px}
 .coverage-questions a,.article-section p a,a.guide-link{color:inherit;text-decoration:underline;text-underline-offset:.17em}
 #pre-wedding-sessions{scroll-margin-top:110px}
+
+/* Shared profile links and persistent contact action */
+body .site-header{box-shadow:0 3px 14px #30251f09}
+body .lf-socials{display:inline-flex;align-items:center;gap:0;flex:none}
+body a.lf-social,body .site-header .nav a.lf-social{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;box-sizing:border-box;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;margin:0;color:inherit;border:0;background:none;text-decoration:none}
+.lf-social svg{display:block;flex:none}
+body a.lf-social:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+body :is(.site-header .nav, .site-header, main, footer) a.lf-social[data-platform=Instagram]:hover{color:#db3472}
+body :is(.site-header .nav, .site-header, main, footer) a.lf-social[data-platform=YouTube]:hover{color:#f22}
+body :is(.site-header .nav, .site-header, main, footer) a.lf-social[data-platform=WhatsApp]:hover{color:#25d366}
+body a.lf-social.lf-chat{position:fixed;z-index:45;bottom:calc(20px + var(--bar-height,0px) + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px));background:#128c49;color:white;width:56px;height:56px;border-radius:50%;box-shadow:0 3px 15px #142a2340;border:2px solid white}
+body a.lf-social.lf-chat:hover{background:#087a40;color:white}
+.lf-chat svg{width:63%;height:63%}
+body footer.lifocuz-footer{padding-bottom:88px}
+@media(min-width:1101px) and (max-width:1330px){
+ body .site-header{padding-inline:3%;gap:8px}
+ .site-header nav.nav{gap:12px!important;flex-wrap:nowrap}
+ .site-header .nav a{font-size:12px;letter-spacing:.05em}
+}
+@media(max-width:1100px){
+ body .site-header{gap:6px!important}
+ .site-header>.lf-socials{margin-left:auto}
+ .site-header button.menu{margin-left:0}
+}
+@media(max-width:767px){
+ body a.lf-social.lf-chat{width:50px;height:50px;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + var(--bar-height,0px) + env(safe-area-inset-bottom,0px))}
+ body .site-header .brand img.brand-logo{max-width:min(146px,calc(88vw - 176px))!important}
+ body .site-header button.menu{padding-inline:12px}
+ body .measurement-panel{bottom:calc(78px + env(safe-area-inset-bottom));max-height:60dvh;overflow:auto}
+}
