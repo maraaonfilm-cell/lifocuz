@@ -83,12 +83,23 @@
     path.includes('delivery-process')?'photo and film delivery':
     path.includes('cancellation-rescheduling')?'cancellation and rescheduling':
     path.includes('candid-wedding')?'candid wedding photography':
-    path.includes('traditional-wedding')?'traditional wedding photography':'wedding photography and availability';
+    path.includes('traditional-wedding')?'traditional wedding photography':'wedding photography';
   const links={
     Instagram:'https://www.instagram.com/lifocuz_photography/',
     YouTube:'https://www.youtube.com/@lifocuz4795',
     WhatsApp:'https://wa.me/917695831470?text='+encodeURIComponent('Hi Lifocuz! I’d like to know more about '+topic+'. Could you share the details?')
   };
+  // Plain conversation links only. Package and form links carry their own drafts.
+  for(const a of document.querySelectorAll('a[href="https://wa.me/917695831470"]')){
+    const label=a.textContent.trim();
+    if(label==='Discuss your wedding'){
+      const subject=path.includes('fit-my-budget')?'a package that fits our budget':topic;
+      a.href='https://wa.me/917695831470?text='+encodeURIComponent(
+        "Hi Lifocuz! We'd love to discuss our wedding plans and get your advice on "+subject+".");
+    }else if(label==='WhatsApp Lifocuz'){
+      a.href=links.WhatsApp;
+    }
+  }
   const shapes={
     Instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.5" r="1.3"/>',
     YouTube:'<path fill-rule="evenodd" d="M12 4.2c-9 0-10 .5-10.6 3A23 23 0 0 0 1 12c0 7.5.6 7.8 11 7.8S23 19.5 23 12c0-1.9-.1-3.5-.4-4.8C22 4.7 21 4.2 12 4.2ZM10 8.5v7l6-3.5Z"/>',
