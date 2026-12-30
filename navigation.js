@@ -143,3 +143,14 @@
     else window.addEventListener('resize',lift);
   }
 })();
+
+
+// Free FAQ assistant; load from this script's directory so nested pages work.
+(() => {
+  const source = document.currentScript;
+  if (!source || document.body.classList.contains('planner') || /\/(?:build-your-package\.html|fit-my-budget\/?)(?:$)/.test(location.pathname)) return;
+  const faq = document.createElement('script');
+  faq.src = new URL('faq-chatbot.js?v=1', source.src).href;
+  faq.defer = true;
+  document.head.append(faq);
+})();
